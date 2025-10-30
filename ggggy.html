@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - النظام الإداري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* جميع الأنماط السابقة تبقى كما هي */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #22c55e;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --sidebar: #1e293b;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* جميع الأنماط الأخرى تبقى كما هي */
+        .admin-dashboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-container {
+            width: 98%;
+            height: 96%;
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-radius: 20px;
+            margin: 2% auto;
+            display: flex;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        /* ... باقي الأنماط تبقى كما هي ... */
+
+    </style>
+</head>
+<body>
+    <!-- زر فتح لوحة التحكم -->
+    <button onclick="openAdminPanel()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; font-size: 18px;">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- لوحة التحكم -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-container">
+            <!-- الشريط الجانبي -->
+            <div class="admin-sidebar">
+                <div class="admin-brand">
+                    <div class="admin-logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h1>لوحة التحكم</h1>
+                </div>
+                
+                <div class="admin-nav">
+                    <div class="nav-item active" onclick="showTab('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('rooms')">
+                        <i class="fas fa-door-open"></i>
+                        <span>إدارة الغرف</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('users')">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة المستخدمين</span>
+                        <span class="nav-badge" id="usersCount">0</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('permissions')">
+                        <i class="fas fa-user-shield"></i>
+                        <span>الصلاحيات</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('points')">
+                        <i class="fas fa-coins"></i>
+                        <span>إدارة النقاط</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('broadcast')">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>البث العام</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('bans')">
+                        <i class="fas fa-ban"></i>
+                        <span>الحظر العام</span>
+                        <span class="nav-badge" id="bansCount">0</span>
+                    </div>
+                    <div class="nav-item" onclick="showTab('settings')">
+                        <i class="fas fa-cogs"></i>
+                        <span>الإعدادات</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="admin-main">
+                <div class="admin-header">
+                    <div class="admin-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span id="currentTabTitle">لوحة التحكم الرئيسية</span>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="admin-btn btn-danger" onclick="closeAdminPanel()">
+                            <i class="fas fa-times"></i>
+                            إغلاق
+                        </button>
+                        <button class="admin-btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i>
+                            تحديث
+                        </button>
+                        <button class="admin-btn btn-success" onclick="exportData()">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+                    <!-- جميع تبويبات المحتوى تبقى كما هي -->
+                    <!-- ... -->
+
+                    <!-- تبويب الإعدادات الجديد -->
+                    <div id="settings" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>إعدادات النظام</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">اسم النظام</label>
+                                        <input type="text" class="form-control" id="systemName" value="نظام الدردشة">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الحد الأقصى للمستخدمين</label>
+                                        <input type="number" class="form-control" id="maxUsers" value="1000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الحد الأقصى للغرف</label>
+                                        <input type="number" class="form-control" id="maxRooms" value="50">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">النقاط الابتدائية</label>
+                                        <input type="number" class="form-control" id="initialPoints" value="100">
+                                    </div>
+                                </div>
+                                <button class="admin-btn btn-success" onclick="saveSettings()">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الإعدادات
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>إعدادات الأمان</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <input type="checkbox" id="enableRegistration" checked>
+                                            تفعيل التسجيل للمستخدمين الجدد
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <input type="checkbox" id="enableGuestLogin" checked>
+                                            السماح للزوار بالدخول
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <input type="checkbox" id="enableFileUpload" checked>
+                                            السماح برفع الملفات
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الحد الأقصى لحجم الملف (MB)</label>
+                                        <input type="number" class="form-control" id="maxFileSize" value="10">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الإشعارات -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">تم تنفيذ العملية بنجاح</span>
+    </div>
+
+    <!-- استدعاء Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script>
+        // إعداد Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpXttCdB3QXFY_EtJHvulTnHnQF87skJY",
+            authDomain: "poor-ko.firebaseapp.com",
+            databaseURL: "https://poor-ko-default-rtdb.firebaseio.com",
+            projectId: "poor-ko",
+            storageBucket: "poor-ko.firebasestorage.app",
+            messagingSenderId: "308580632283",
+            appId: "1:308580632283:web:ce43d2ec53af9cce372efe",
+            measurementId: "G-NB3HK0V93P"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+        // متغيرات عامة
+        let currentAdmin = null;
+        let allUsers = [];
+        let allRooms = [];
+        let allBans = [];
+        let systemSettings = {};
+
+        // فتح لوحة التحكم
+        function openAdminPanel() {
+            firebase.auth().onAuthStateChanged((user) => {
+                if (user) {
+                    firebase.database().ref(`admins/${user.uid}`).once('value').then((snapshot) => {
+                        if (snapshot.exists()) {
+                            currentAdmin = user;
+                            document.getElementById('adminDashboard').style.display = 'block';
+                            loadAdminData();
+                            loadSettings();
+                        } else {
+                            showNotification('ليس لديك صلاحية الدخول إلى لوحة التحكم', 'error');
+                        }
+                    });
+                } else {
+                    showNotification('يجب تسجيل الدخول أولاً', 'error');
+                }
+            });
+        }
+
+        // إغلاق لوحة التحكم
+        function closeAdminPanel() {
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+
+        // عرض تبويب معين
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            
+            const navItem = document.querySelector(`.nav-item[onclick="showTab('${tabName}')"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+            }
+            
+            // تحديث عنوان التبويب
+            const tabTitles = {
+                'dashboard': 'لوحة التحكم الرئيسية',
+                'rooms': 'إدارة الغرف',
+                'users': 'إدارة المستخدمين',
+                'permissions': 'إدارة الصلاحيات',
+                'points': 'إدارة النقاط',
+                'broadcast': 'البث العام',
+                'bans': 'الحظر العام',
+                'settings': 'إعدادات النظام'
+            };
+            document.getElementById('currentTabTitle').textContent = tabTitles[tabName] || 'لوحة التحكم';
+            
+            // تحميل بيانات التبويب إذا لزم الأمر
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'rooms') loadRooms();
+            if (tabName === 'permissions') loadPermissions();
+            if (tabName === 'bans') loadBans();
+            if (tabName === 'points') loadPointsHistory();
+            if (tabName === 'settings') loadSettings();
+        }
+
+        // تحميل البيانات الإدارية
+        function loadAdminData() {
+            loadUsers();
+            loadRooms();
+            loadStats();
+            loadBans();
+            loadPointsHistory();
+        }
+
+        // تحديث البيانات
+        function refreshData() {
+            loadAdminData();
+            showNotification('تم تحديث البيانات بنجاح', 'success');
+        }
+
+        // تحميل الإحصائيات
+        function loadStats() {
+            firebase.database().ref('users').once('value').then((snapshot) => {
+                const userCount = snapshot.numChildren();
+                document.getElementById('totalUsers').textContent = userCount;
+                document.getElementById('usersCount').textContent = userCount;
+            });
+
+            firebase.database().ref('rooms').once('value').then((snapshot) => {
+                const roomCount = snapshot.numChildren();
+                document.getElementById('totalRooms').textContent = roomCount;
+            });
+
+            firebase.database().ref('onlineUsers').once('value').then((snapshot) => {
+                document.getElementById('onlineUsers').textContent = snapshot.numChildren();
+            });
+
+            firebase.database().ref('bans').once('value').then((snapshot) => {
+                const banCount = snapshot.numChildren();
+                document.getElementById('totalBans').textContent = banCount;
+                document.getElementById('bansCount').textContent = banCount;
+            });
+
+            // حساب عدد المشرفين
+            firebase.database().ref('admins').once('value').then((snapshot) => {
+                document.getElementById('adminsCount').textContent = snapshot.numChildren();
+            });
+
+            // حساب عدد الرسائل اليوم
+            const today = new Date();
+            const startOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+            firebase.database().ref('messages').once('value').then((snapshot) => {
+                let messageCount = 0;
+                snapshot.forEach(roomSnapshot => {
+                    roomSnapshot.forEach(messageSnapshot => {
+                        const message = messageSnapshot.val();
+                        if (message.timestamp >= startOfDay) {
+                            messageCount++;
+                        }
+                    });
+                });
+                document.getElementById('totalMessages').textContent = messageCount;
+            });
+        }
+
+        // تحميل المستخدمين
+        function loadUsers() {
+            firebase.database().ref('users').once('value').then((snapshot) => {
+                allUsers = [];
+                const usersList = document.getElementById('usersList');
+                const permissionUser = document.getElementById('permissionUser');
+                const pointsUser = document.getElementById('pointsUser');
+                const banUser = document.getElementById('banUser');
+                const roomOwner = document.getElementById('roomOwner');
+                
+                usersList.innerHTML = '';
+                permissionUser.innerHTML = '';
+                pointsUser.innerHTML = '';
+                banUser.innerHTML = '';
+                roomOwner.innerHTML = '';
+
+                snapshot.forEach((childSnapshot) => {
+                    const user = childSnapshot.val();
+                    user.id = childSnapshot.key;
+                    allUsers.push(user);
+
+                    const userRow = document.createElement('tr');
+                    userRow.innerHTML = `
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="${user.avatar || 'https://via.placeholder.com/40'}" style="width: 40px; height: 40px; border-radius: 50%;">
+                                <div>
+                                    <div style="font-weight: 600;">${user.username}</div>
+                                    <div style="font-size: 12px; color: var(--text-muted);">${user.email || 'لا يوجد'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.email || 'لا يوجد'}</td>
+                        <td>${user.points || 0}</td>
+                        <td>
+                            <span class="badge badge-primary">${getUserRoleBadge(user.role)}</span>
+                        </td>
+                        <td>
+                            <span class="badge ${user.isOnline ? 'badge-success' : 'badge-secondary'}">
+                                ${user.isOnline ? 'نشط' : 'غير متصل'}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="admin-btn btn-primary btn-sm btn-icon" onclick="viewUser('${user.id}')" title="عرض">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="admin-btn btn-success btn-sm btn-icon" onclick="editUser('${user.id}')" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="admin-btn btn-warning btn-sm btn-icon" onclick="resetPassword('${user.id}')" title="إعادة تعيين كلمة المرور">
+                                    <i class="fas fa-key"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    usersList.appendChild(userRow);
+
+                    const option = document.createElement('option');
+                    option.value = user.id;
+                    option.textContent = user.username;
+                    
+                    permissionUser.appendChild(option.cloneNode(true));
+                    pointsUser.appendChild(option.cloneNode(true));
+                    banUser.appendChild(option.cloneNode(true));
+                    roomOwner.appendChild(option.cloneNode(true));
+                });
+            });
+        }
+
+        // تحميل الغرف
+        function loadRooms() {
+            firebase.database().ref('rooms').once('value').then((snapshot) => {
+                allRooms = [];
+                const roomsList = document.getElementById('roomsList');
+                const permissionRoom = document.getElementById('permissionRoom');
+                
+                roomsList.innerHTML = '';
+                permissionRoom.innerHTML = '';
+
+                snapshot.forEach((childSnapshot) => {
+                    const room = childSnapshot.val();
+                    room.id = childSnapshot.key;
+                    allRooms.push(room);
+
+                    const roomRow = document.createElement('tr');
+                    roomRow.innerHTML = `
+                        <td>${room.name}</td>
+                        <td>
+                            <span class="badge ${room.isPrivate ? 'badge-warning' : 'badge-success'}">
+                                ${room.isPrivate ? 'خاصة' : 'عامة'}
+                            </span>
+                        </td>
+                        <td>${room.ownerName || 'غير معروف'}</td>
+                        <td>${room.onlineCount || 0}</td>
+                        <td>${new Date(room.createdAt).toLocaleDateString('ar-SA')}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="admin-btn btn-primary btn-sm btn-icon" onclick="viewRoom('${room.id}')" title="عرض">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="admin-btn btn-warning btn-sm btn-icon" onclick="editRoom('${room.id}')" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="admin-btn btn-danger btn-sm btn-icon" onclick="deleteRoom('${room.id}')" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    roomsList.appendChild(roomRow);
+
+                    const option = document.createElement('option');
+                    option.value = room.id;
+                    option.textContent = room.name;
+                    permissionRoom.appendChild(option);
+                });
+            });
+        }
+
+        // تحميل المحظورين
+        function loadBans() {
+            firebase.database().ref('bans').once('value').then((snapshot) => {
+                allBans = [];
+                const bansList = document.getElementById('bansList');
+                bansList.innerHTML = '';
+
+                snapshot.forEach((childSnapshot) => {
+                    const ban = childSnapshot.val();
+                    ban.id = childSnapshot.key;
+                    allBans.push(ban);
+
+                    const banEndDate = ban.duration === 'permanent' ? 
+                        'لا ينتهي' : 
+                        new Date(ban.bannedAt + ban.duration * 24 * 60 * 60 * 1000).toLocaleDateString('ar-SA');
+
+                    const banRow = document.createElement('tr');
+                    banRow.innerHTML = `
+                        <td>${ban.username}</td>
+                        <td>${ban.reason}</td>
+                        <td>${ban.duration === 'permanent' ? 'دائم' : ban.duration + ' يوم'}</td>
+                        <td>${new Date(ban.bannedAt).toLocaleDateString('ar-SA')}</td>
+                        <td>${banEndDate}</td>
+                        <td>
+                            <button class="admin-btn btn-success btn-sm" onclick="unbanUser('${ban.id}')">
+                                <i class="fas fa-unlock"></i>
+                                فك الحظر
+                            </button>
+                        </td>
+                    `;
+                    bansList.appendChild(banRow);
+                });
+            });
+        }
+
+        // تحميل الصلاحيات
+        function loadPermissions() {
+            const permissionsList = document.getElementById('permissionsList');
+            permissionsList.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">جاري تحميل البيانات...</td></tr>';
+
+            firebase.database().ref('permissions').once('value').then((snapshot) => {
+                permissionsList.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    permissionsList.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">لا توجد صلاحيات ممنوحة</td></tr>';
+                    return;
+                }
+
+                snapshot.forEach(roomSnapshot => {
+                    roomSnapshot.forEach(userSnapshot => {
+                        const permission = userSnapshot.val();
+                        const permissionRow = document.createElement('tr');
+                        permissionRow.innerHTML = `
+                            <td>${permission.username}</td>
+                            <td>${permission.roomName}</td>
+                            <td>
+                                <span class="badge ${getPermissionBadgeClass(permission.permission)}">
+                                    ${getPermissionText(permission.permission)}
+                                </span>
+                            </td>
+                            <td>${new Date(permission.assignedAt).toLocaleDateString('ar-SA')}</td>
+                            <td>
+                                <button class="admin-btn btn-danger btn-sm" onclick="revokePermission('${permission.roomId}', '${permission.userId}')">
+                                    <i class="fas fa-times"></i>
+                                    إلغاء
+                                </button>
+                            </td>
+                        `;
+                        permissionsList.appendChild(permissionRow);
+                    });
+                });
+            });
+        }
+
+        // تحميل سجل النقاط
+        function loadPointsHistory() {
+            const pointsHistory = document.getElementById('pointsHistory');
+            pointsHistory.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">جاري تحميل البيانات...</td></tr>';
+
+            firebase.database().ref('pointsHistory').orderByChild('date').limitToLast(20).once('value').then((snapshot) => {
+                pointsHistory.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    pointsHistory.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">لا توجد تحويلات سابقة</td></tr>';
+                    return;
+                }
+
+                const pointsArray = [];
+                snapshot.forEach(childSnapshot => {
+                    pointsArray.push(childSnapshot.val());
+                });
+
+                pointsArray.reverse().forEach(point => {
+                    const pointRow = document.createElement('tr');
+                    pointRow.innerHTML = `
+                        <td>${point.fromName}</td>
+                        <td>${point.toName}</td>
+                        <td>${point.amount}</td>
+                        <td>${point.reason || 'لا يوجد'}</td>
+                        <td>${new Date(point.date).toLocaleString('ar-SA')}</td>
+                    `;
+                    pointsHistory.appendChild(pointRow);
+                });
+            });
+        }
+
+        // تحميل الإعدادات
+        function loadSettings() {
+            firebase.database().ref('systemSettings').once('value').then((snapshot) => {
+                if (snapshot.exists()) {
+                    systemSettings = snapshot.val();
+                    
+                    // تعبئة الحقول بالقيم الحالية
+                    document.getElementById('systemName').value = systemSettings.systemName || 'نظام الدردشة';
+                    document.getElementById('maxUsers').value = systemSettings.maxUsers || 1000;
+                    document.getElementById('maxRooms').value = systemSettings.maxRooms || 50;
+                    document.getElementById('initialPoints').value = systemSettings.initialPoints || 100;
+                    document.getElementById('maxFileSize').value = systemSettings.maxFileSize || 10;
+                    
+                    document.getElementById('enableRegistration').checked = systemSettings.enableRegistration !== false;
+                    document.getElementById('enableGuestLogin').checked = systemSettings.enableGuestLogin !== false;
+                    document.getElementById('enableFileUpload').checked = systemSettings.enableFileUpload !== false;
+                }
+            });
+        }
+
+        // حفظ الإعدادات
+        function saveSettings() {
+            const settings = {
+                systemName: document.getElementById('systemName').value,
+                maxUsers: parseInt(document.getElementById('maxUsers').value),
+                maxRooms: parseInt(document.getElementById('maxRooms').value),
+                initialPoints: parseInt(document.getElementById('initialPoints').value),
+                maxFileSize: parseInt(document.getElementById('maxFileSize').value),
+                enableRegistration: document.getElementById('enableRegistration').checked,
+                enableGuestLogin: document.getElementById('enableGuestLogin').checked,
+                enableFileUpload: document.getElementById('enableFileUpload').checked,
+                lastUpdated: Date.now(),
+                updatedBy: currentAdmin.uid
+            };
+
+            firebase.database().ref('systemSettings').set(settings)
+                .then(() => {
+                    showNotification('تم حفظ الإعدادات بنجاح', 'success');
+                    systemSettings = settings;
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء حفظ الإعدادات', 'error');
+                    console.error(error);
+                });
+        }
+
+        // إنشاء غرفة جديدة
+        function createRoom() {
+            const roomName = document.getElementById('roomName').value;
+            const roomDescription = document.getElementById('roomDescription').value;
+            const roomType = document.getElementById('roomType').value;
+            const roomOwner = document.getElementById('roomOwner').value;
+
+            if (!roomName) {
+                showNotification('يرجى إدخال اسم الغرفة', 'error');
+                return;
+            }
+
+            const roomId = 'room_' + Date.now();
+            const roomData = {
+                name: roomName,
+                description: roomDescription,
+                isPrivate: roomType === 'private',
+                owner: roomOwner,
+                ownerName: allUsers.find(u => u.id === roomOwner)?.username || 'النظام',
+                createdAt: Date.now(),
+                onlineCount: 0,
+                createdBy: currentAdmin.uid
+            };
+
+            firebase.database().ref(`rooms/${roomId}`).set(roomData)
+                .then(() => {
+                    showNotification('تم إنشاء الغرفة بنجاح', 'success');
+                    document.getElementById('roomName').value = '';
+                    document.getElementById('roomDescription').value = '';
+                    loadRooms();
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء إنشاء الغرفة', 'error');
+                    console.error(error);
+                });
+        }
+
+        // حذف غرفة
+        function deleteRoom(roomId) {
+            if (confirm('هل أنت متأكد من حذف هذه الغرفة؟ سيتم حذف جميع الرسائل المرتبطة بها.')) {
+                firebase.database().ref(`rooms/${roomId}`).remove()
+                    .then(() => {
+                        showNotification('تم حذف الغرفة بنجاح', 'success');
+                        loadRooms();
+                    })
+                    .catch((error) => {
+                        showNotification('حدث خطأ أثناء حذف الغرفة', 'error');
+                        console.error(error);
+                    });
+            }
+        }
+
+        // تعديل غرفة
+        function editRoom(roomId) {
+            const room = allRooms.find(r => r.id === roomId);
+            if (room) {
+                document.getElementById('roomName').value = room.name;
+                document.getElementById('roomDescription').value = room.description || '';
+                document.getElementById('roomType').value = room.isPrivate ? 'private' : 'public';
+                document.getElementById('roomOwner').value = room.owner;
+                
+                showTab('rooms');
+                showNotification('يمكنك الآن تعديل بيانات الغرفة', 'info');
+            }
+        }
+
+        // منح الصلاحيات
+        function assignPermission() {
+            const userId = document.getElementById('permissionUser').value;
+            const roomId = document.getElementById('permissionRoom').value;
+            const permissionType = document.getElementById('permissionType').value;
+
+            if (!userId || !roomId) {
+                showNotification('يرجى اختيار المستخدم والغرفة', 'error');
+                return;
+            }
+
+            const user = allUsers.find(u => u.id === userId);
+            const room = allRooms.find(r => r.id === roomId);
+
+            let updates = {};
+            const permissionData = {
+                userId: userId,
+                username: user.username,
+                roomId: roomId,
+                roomName: room.name,
+                permission: permissionType,
+                assignedBy: currentAdmin.uid,
+                assignedAt: Date.now()
+            };
+
+            if (permissionType === 'owner') {
+                updates[`rooms/${roomId}/owner`] = userId;
+                updates[`rooms/${roomId}/ownerName`] = user.username;
+            }
+
+            updates[`permissions/${roomId}/${userId}`] = permissionData;
+
+            firebase.database().ref().update(updates)
+                .then(() => {
+                    showNotification(`تم منح صلاحية ${getPermissionText(permissionType)} للمستخدم بنجاح`, 'success');
+                    loadPermissions();
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء منح الصلاحية', 'error');
+                    console.error(error);
+                });
+        }
+
+        // إلغاء الصلاحية
+        function revokePermission(roomId, userId) {
+            if (confirm('هل أنت متأكد من إلغاء هذه الصلاحية؟')) {
+                firebase.database().ref(`permissions/${roomId}/${userId}`).remove()
+                    .then(() => {
+                        showNotification('تم إلغاء الصلاحية بنجاح', 'success');
+                        loadPermissions();
+                    })
+                    .catch((error) => {
+                        showNotification('حدث خطأ أثناء إلغاء الصلاحية', 'error');
+                        console.error(error);
+                    });
+            }
+        }
+
+        // إرسال نقاط
+        function sendPoints() {
+            const userId = document.getElementById('pointsUser').value;
+            const pointsAmount = parseInt(document.getElementById('pointsAmount').value);
+            const pointsReason = document.getElementById('pointsReason').value;
+
+            if (!userId || !pointsAmount || pointsAmount <= 0) {
+                showNotification('يرجى اختيار المستخدم وإدخال عدد النقاط صحيح', 'error');
+                return;
+            }
+
+            const user = allUsers.find(u => u.id === userId);
+            const newPoints = (user.points || 0) + pointsAmount;
+
+            const updates = {};
+            updates[`users/${userId}/points`] = newPoints;
+            updates[`pointsHistory/${Date.now()}`] = {
+                from: currentAdmin.uid,
+                fromName: currentAdmin.displayName || 'المشرف',
+                to: userId,
+                toName: user.username,
+                amount: pointsAmount,
+                reason: pointsReason,
+                date: Date.now()
+            };
+
+            firebase.database().ref().update(updates)
+                .then(() => {
+                    showNotification(`تم إرسال ${pointsAmount} نقطة إلى ${user.username} بنجاح`, 'success');
+                    document.getElementById('pointsAmount').value = '100';
+                    document.getElementById('pointsReason').value = '';
+                    loadUsers();
+                    loadPointsHistory();
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء إرسال النقاط', 'error');
+                    console.error(error);
+                });
+        }
+
+        // بث رسالة عامة
+        function sendBroadcast() {
+            const message = document.getElementById('broadcastMessage').value;
+            const type = document.getElementById('broadcastType').value;
+
+            if (!message) {
+                showNotification('يرجى إدخال الرسالة', 'error');
+                return;
+            }
+
+            const broadcastData = {
+                message: message,
+                type: type,
+                from: currentAdmin.uid,
+                fromName: currentAdmin.displayName || 'المشرف',
+                timestamp: Date.now()
+            };
+
+            // إرسال إلى جميع الغرف
+            const promises = allRooms.map(room => {
+                return firebase.database().ref(`messages/${room.id}`).push().set({
+                    senderId: 'system',
+                    senderName: 'النظام',
+                    content: `📢 ${message}`,
+                    isSystem: true,
+                    isBroadcast: true,
+                    broadcastType: type,
+                    timestamp: Date.now()
+                });
+            });
+
+            Promise.all(promises)
+                .then(() => {
+                    showNotification('تم بث الرسالة إلى جميع الغرف بنجاح', 'success');
+                    document.getElementById('broadcastMessage').value = '';
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء بث الرسالة', 'error');
+                    console.error(error);
+                });
+        }
+
+        // حظر مستخدم
+        function banUser() {
+            const userId = document.getElementById('banUser').value;
+            const banDuration = document.getElementById('banDuration').value;
+            const banReason = document.getElementById('banReason').value;
+
+            if (!userId || !banReason) {
+                showNotification('يرجى اختيار المستخدم وإدخال سبب الحظر', 'error');
+                return;
+            }
+
+            const user = allUsers.find(u => u.id === userId);
+            const banData = {
+                userId: userId,
+                username: user.username,
+                reason: banReason,
+                duration: banDuration,
+                bannedBy: currentAdmin.uid,
+                bannedByUsername: currentAdmin.displayName || 'المشرف',
+                bannedAt: Date.now()
+            };
+
+            firebase.database().ref(`bans/${userId}`).set(banData)
+                .then(() => {
+                    showNotification(`تم حظر المستخدم ${user.username} بنجاح`, 'success');
+                    document.getElementById('banReason').value = '';
+                    loadBans();
+                })
+                .catch((error) => {
+                    showNotification('حدث خطأ أثناء حظر المستخدم', 'error');
+                    console.error(error);
+                });
+        }
+
+        // فك حظر مستخدم
+        function unbanUser(banId) {
+            if (confirm('هل أنت متأكد من فك حظر هذا المستخدم؟')) {
+                firebase.database().ref(`bans/${banId}`).remove()
+                    .then(() => {
+                        showNotification('تم فك حظر المستخدم بنجاح', 'success');
+                        loadBans();
+                    })
+                    .catch((error) => {
+                        showNotification('حدث خطأ أثناء فك الحظر', 'error');
+                        console.error(error);
+                    });
+            }
+        }
+
+        // عرض مستخدم
+        function viewUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (user) {
+                alert(`معلومات المستخدم:
+الاسم: ${user.username}
+البريد: ${user.email || 'لا يوجد'}
+النقاط: ${user.points || 0}
+الدور: ${getUserRoleText(user.role)}
+الحالة: ${user.isOnline ? 'متصل' : 'غير متصل'}
+تاريخ التسجيل: ${user.createdAt ? new Date(user.createdAt).toLocaleDateString('ar-SA') : 'غير معروف'}`);
+            }
+        }
+
+        // تعديل مستخدم
+        function editUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (user) {
+                const newPoints = prompt(`تعديل نقاط ${user.username}:`, user.points || 0);
+                if (newPoints !== null && !isNaN(newPoints)) {
+                    firebase.database().ref(`users/${userId}/points`).set(parseInt(newPoints))
+                        .then(() => {
+                            showNotification('تم تحديث نقاط المستخدم بنجاح', 'success');
+                            loadUsers();
+                        })
+                        .catch((error) => {
+                            showNotification('حدث خطأ أثناء تحديث النقاط', 'error');
+                        });
+                }
+            }
+        }
+
+        // إعادة تعيين كلمة المرور
+        function resetPassword(userId) {
+            if (confirm('هل تريد إعادة تعيين كلمة مرور هذا المستخدم؟ سيتم إرسال رابط إعادة التعيين إلى بريده الإلكتروني.')) {
+                showNotification('هذه الخاصية تتطلب إعداد Firebase Authentication', 'info');
+            }
+        }
+
+        // عرض غرفة
+        function viewRoom(roomId) {
+            const room = allRooms.find(r => r.id === roomId);
+            if (room) {
+                alert(`معلومات الغرفة:
+الاسم: ${room.name}
+الوصف: ${room.description || 'لا يوجد'}
+النوع: ${room.isPrivate ? 'خاصة' : 'عامة'}
+المالك: ${room.ownerName}
+عدد المتصلين: ${room.onlineCount || 0}
+تاريخ الإنشاء: ${new Date(room.createdAt).toLocaleDateString('ar-SA')}`);
+            }
+        }
+
+        // بحث المستخدمين
+        function searchUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            
+            const filteredUsers = allUsers.filter(user => {
+                const matchesSearch = user.username.toLowerCase().includes(searchTerm) || 
+                                    (user.email && user.email.toLowerCase().includes(searchTerm));
+                const matchesRole = roleFilter === 'all' || user.role === roleFilter;
+                return matchesSearch && matchesRole;
+            });
+
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+
+            filteredUsers.forEach(user => {
+                const userRow = document.createElement('tr');
+                userRow.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img src="${user.avatar || 'https://via.placeholder.com/40'}" style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 600;">${user.username}</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">${user.email || 'لا يوجد'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email || 'لا يوجد'}</td>
+                    <td>${user.points || 0}</td>
+                    <td>
+                        <span class="badge badge-primary">${getUserRoleBadge(user.role)}</span>
+                    </td>
+                    <td>
+                        <span class="badge ${user.isOnline ? 'badge-success' : 'badge-secondary'}">
+                            ${user.isOnline ? 'نشط' : 'غير متصل'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="admin-btn btn-primary btn-sm btn-icon" onclick="viewUser('${user.id}')" title="عرض">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="admin-btn btn-success btn-sm btn-icon" onclick="editUser('${user.id}')" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                usersList.appendChild(userRow);
+            });
+        }
+
+        // تصدير البيانات
+        function exportData() {
+            const data = {
+                users: allUsers,
+                rooms: allRooms,
+                bans: allBans,
+                settings: systemSettings,
+                exportDate: new Date().toISOString(),
+                exportedBy: currentAdmin.uid
+            };
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+
+            showNotification('تم تصدير البيانات بنجاح', 'success');
+        }
+
+        // وظائف مساعدة
+        function getUserRoleBadge(role) {
+            const roles = {
+                'admin': {text: 'مدير', class: 'badge-danger'},
+                'moderator': {text: 'مشرف', class: 'badge-warning'},
+                'vip': {text: 'مميز', class: 'badge-success'},
+                'user': {text: 'عضو', class: 'badge-primary'}
+            };
+            const roleInfo = roles[role] || roles.user;
+            return `<span class="badge ${roleInfo.class}">${roleInfo.text}</span>`;
+        }
+
+        function getUserRoleText(role) {
+            const roles = {
+                'admin': 'مدير',
+                'moderator': 'مشرف',
+                'vip': 'عضو مميز',
+                'user': 'عضو عادي'
+            };
+            return roles[role] || 'عضو عادي';
+        }
+
+        function getPermissionText(permission) {
+            const permissions = {
+                'owner': 'مالك الغرفة',
+                'admin': 'مدير الغرفة',
+                'moderator': 'مشرف الغرفة',
+                'vip': 'عضو مميز'
+            };
+            return permissions[permission] || permission;
+        }
+
+        function getPermissionBadgeClass(permission) {
+            const classes = {
+                'owner': 'badge-danger',
+                'admin': 'badge-warning',
+                'moderator': 'badge-primary',
+                'vip': 'badge-success'
+            };
+            return classes[permission] || 'badge-primary';
+        }
+
+        // عرض الإشعارات
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            notification.className = 'notification';
+            notification.classList.add(type);
+            
+            messageElement.textContent = message;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // يمكن إضافة أي تهيئة إضافية هنا
+        });
+    </script>
+</body>
+</html>

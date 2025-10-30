@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - غرفة الدردشة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --accent-color: #FF5722;
+            --text-color: #333;
+            --bg-color: #f5f5f5;
+            --card-color: #ffffff;
+            --border-color: #ddd;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* إضافة خلفية الصورة */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .login-container {
+            background: var(--card-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            animation: fadeIn 0.6s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-color), #2E7D32);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .login-header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .login-body {
+            padding: 30px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        .welcome-text h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-btn:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .features {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .features h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .feature-list li i {
+            color: var(--primary-color);
+            margin-left: 5px;
+            font-size: 14px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f44336;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            background: var(--primary-color);
+        }
+
+        .notification i {
+            margin-left: 10px;
+        }
+
+        /* أنيميشن للخلفية */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 10px;
+            }
+
+            .login-body {
+                padding: 20px;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .login-btn {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* أنيميشن للظهور */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+
+        .terms {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .terms a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .username-rules {
+            background: #e8f5e8;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        .username-rules i {
+            margin-left: 5px;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- إشعارات -->
+    <div class="notification" id="notification">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="notificationMessage">رسالة الإشعار</span>
+    </div>
+
+    <!-- حاوية تسجيل الدخول -->
+    <div class="login-container">
+        <!-- رأس الصفحة -->
+        <div class="login-header">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1>مرحباً بك</h1>
+            <p>انضم إلى مجتمع الدردشة الخاص بنا</p>
+        </div>
+
+        <!-- جسم الصفحة -->
+        <div class="login-body">
+            <!-- نص الترحيب -->
+            <div class="welcome-text fade-in">
+                <h2>ابدأ الدردشة الآن</h2>
+                <p>اختر اسم مستخدم فريد للبدء</p>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form id="loginForm">
+                <div class="input-group fade-in delay-1">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" required maxlength="20">
+                </div>
+
+                <button type="submit" class="login-btn fade-in delay-2">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول إلى الدردشة
+                </button>
+            </form>
+
+            <!-- زر تسجيل الخروج (يظهر فقط إذا كان هناك مستخدم مسجل) -->
+            <button class="logout-btn" id="logoutBtn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                تسجيل الخروج
+            </button>
+
+            <!-- قواعد اسم المستخدم -->
+            <div class="username-rules fade-in">
+                <i class="fas fa-info-circle"></i>
+                اسم المستخدم يجب أن يكون بين 3-20 حرفاً ولا يحتوي على مسافات
+            </div>
+
+            <!-- ميزات المنصة -->
+            <div class="features fade-in">
+                <h3>مميزات المنصة</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> دردشة مباشرة</li>
+                    <li><i class="fas fa-check"></i> غرف متعددة</li>
+                    <li><i class="fas fa-check"></i> رسائل خاصة</li>
+                    <li><i class="fas fa-check"></i> مستخدمين نشطين</li>
+                    <li><i class="fas fa-check"></i> نظام نقاط</li>
+                    <li><i class="fas fa-check"></i> آمن وسريع</li>
+                </ul>
+            </div>
+
+            <!-- شروط الخدمة -->
+            <div class="terms fade-in">
+                بالدخول إلى المنصة، فإنك توافق على <a href="#">شروط الخدمة</a> و <a href="#">سياسة الخصوصية</a>
+            </div>
+
+            <!-- مؤشر التحميل -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>جاري تسجيل الدخول...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script>
+        // إعداد Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpXttCdB3QXFY_EtJHvulTnHnQF87skJY",
+            authDomain: "poor-ko.firebaseapp.com",
+            databaseURL: "https://poor-ko-default-rtdb.firebaseio.com",
+            projectId: "poor-ko",
+            storageBucket: "poor-ko.firebasestorage.app",
+            messagingSenderId: "308580632283",
+            appId: "1:308580632283:web:ce43d2ec53af9cce372efe",
+            measurementId: "G-NB3HK0V93P"
+        };
+
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // عناصر DOM
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const loading = document.getElementById('loading');
+        const bgAnimation = document.getElementById('bgAnimation');
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // إنشاء فقاعات الخلفية المتحركة
+        function createBubbles() {
+            const colors = ['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.08)'];
+            
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bg-bubble';
+                
+                const size = Math.random() * 100 + 50;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.background = color;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.top = `${Math.random() * 100 + 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 15}s`;
+                bubble.style.animationDuration = `${Math.random() * 20 + 15}s`;
+                
+                bgAnimation.appendChild(bubble);
+            }
+        }
+
+        // عرض الإشعار
+        function showNotification(message, type = 'error') {
+            notification.className = 'notification';
+            if (type === 'success') {
+                notification.classList.add('success');
+            }
+            notificationMessage.textContent = message;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // إظهار مؤشر التحميل
+        function showLoading() {
+            loading.style.display = 'block';
+        }
+
+        // إخفاء مؤشر التحميل
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+
+        // التحقق من صحة اسم المستخدم
+        function validateUsername(username) {
+            if (!username || username.trim() === '') {
+                return 'يرجى إدخال اسم المستخدم';
+            }
+
+            if (username.length < 3) {
+                return 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل';
+            }
+
+            if (username.length > 20) {
+                return 'اسم المستخدم يجب أن لا يتجاوز 20 حرفاً';
+            }
+
+            if (username.includes(' ')) {
+                return 'اسم المستخدم لا يمكن أن يحتوي على مسافات';
+            }
+
+            // التحقق من الأحرف المسموحة (أحرف عربية، إنجليزية، أرقام، _)
+            const validChars = /^[a-zA-Z\u0600-\u06FF0-9_]+$/;
+            if (!validChars.test(username)) {
+                return 'اسم المستخدم يمكن أن يحتوي على أحرف عربية، إنجليزية، أرقام و _ فقط';
+            }
+
+            return null; // لا يوجد أخطاء
+        }
+
+        // التحقق إذا كان اسم المستخدم موجود مسبقاً
+        async function checkUsernameExists(username) {
+            try {
+                const snapshot = await db.ref('users').orderByChild('username').equalTo(username).once('value');
+                return snapshot.exists();
+            } catch (error) {
+                console.error('خطأ في التحقق من اسم المستخدم:', error);
+                throw error;
+            }
+        }
+
+        // إنشاء مستخدم جديد
+        async function createUser(username) {
+            try {
+                const userId = generateUserId();
+                const userData = {
+                    username: username,
+                    userId: userId,
+                    createdAt: Date.now(),
+                    lastLogin: Date.now(),
+                    status: 'online',
+                    points: 100,
+                    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`,
+                    isGuest: false
+                };
+
+                await db.ref(`users/${userId}`).set(userData);
+                return userData;
+            } catch (error) {
+                console.error('خطأ في إنشاء المستخدم:', error);
+                throw error;
+            }
+        }
+
+        // توليد معرف فريد للمستخدم
+        function generateUserId() {
+            return 'user_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+        }
+
+        // تسجيل الدخول
+        async function login(username) {
+            try {
+                showLoading();
+
+                // التحقق من صحة اسم المستخدم
+                const validationError = validateUsername(username);
+                if (validationError) {
+                    throw new Error(validationError);
+                }
+
+                // تنظيف اسم المستخدم
+                const cleanUsername = username.trim();
+
+                // التحقق إذا كان الاسم موجود مسبقاً
+                const usernameExists = await checkUsernameExists(cleanUsername);
+                
+                if (usernameExists) {
+                    throw new Error('اسم المستخدم موجود مسبقاً، اختر اسماً آخر');
+                }
+
+                // إنشاء مستخدم جديد
+                const userData = await createUser(cleanUsername);
+
+                // حفظ بيانات المستخدم في localStorage
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                localStorage.setItem('username', cleanUsername);
+                localStorage.setItem('userId', userData.userId);
+                localStorage.setItem('points', userData.points);
+                localStorage.setItem('isGuest', 'false');
+
+                showNotification(`مرحباً ${cleanUsername}! تم تسجيل الدخول بنجاح`, 'success');
+
+                // الانتقال إلى صفحة الغرف بعد ثانيتين
+                setTimeout(() => {
+                    window.location.href = 'rooms.html';
+                }, 2000);
+
+            } catch (error) {
+                hideLoading();
+                console.error('خطأ في تسجيل الدخول:', error);
+                
+                let errorMessage = 'حدث خطأ أثناء تسجيل الدخول';
+                if (error.message) {
+                    errorMessage = error.message;
+                }
+                
+                showNotification(errorMessage);
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            // مسح جميع بيانات المستخدم من localStorage
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('username');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('points');
+            localStorage.removeItem('isGuest');
+            
+            // إخفاء زر تسجيل الخروج
+            logoutBtn.style.display = 'none';
+            
+            // إعادة تعيين النموذج
+            loginForm.reset();
+            
+            showNotification('تم تسجيل الخروج بنجاح', 'success');
+        }
+
+        // التحقق إذا كان المستخدم مسجل دخول بالفعل وعرض خيار تسجيل الخروج
+        function checkExistingLogin() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                try {
+                    const userData = JSON.parse(currentUser);
+                    // عرض رسالة ترحيبية
+                    showNotification(`مرحباً بعودتك ${userData.username}!`, 'success');
+                    
+                    // إظهار زر تسجيل الخروج
+                    logoutBtn.style.display = 'block';
+                    
+                    // ملء حقل اسم المستخدم
+                    usernameInput.value = userData.username;
+                    usernameInput.disabled = true;
+                    
+                    // تغيير نص زر الدخول
+                    const loginBtn = document.querySelector('.login-btn');
+                    loginBtn.innerHTML = '<i class="fas fa-arrow-right"></i> العودة إلى الدردشة';
+                    loginBtn.onclick = function(e) {
+                        e.preventDefault();
+                        window.location.href = 'rooms.html';
+                    };
+                    
+                } catch (error) {
+                    console.error('خطأ في تحليل بيانات المستخدم:', error);
+                    // إذا كانت البيانات تالفة، نقوم بتسجيل الخروج
+                    logout();
+                }
+            }
+        }
+
+        // معالجة إرسال النموذج
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = usernameInput.value.trim();
+            
+            // إذا كان الحقل معطل (مستخدم مسجل بالفعل)، ننتقل مباشرة للغرف
+            if (usernameInput.disabled) {
+                window.location.href = 'rooms.html';
+                return;
+            }
+            
+            login(username);
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createBubbles();
+            checkExistingLogin();
+            
+            // التركيز على حقل اسم المستخدم فقط إذا لم يكن معطلاً
+            if (!usernameInput.disabled) {
+                usernameInput.focus();
+            }
+            
+            // إضافة تأثيرات تفاعلية للحقول
+            usernameInput.addEventListener('focus', function() {
+                if (!this.disabled) {
+                    this.style.borderColor = 'var(--primary-color)';
+                    this.style.boxShadow = '0 0 0 3px rgba(76, 175, 80, 0.1)';
+                }
+            });
+            
+            usernameInput.addEventListener('blur', function() {
+                if (!this.disabled) {
+                    this.style.borderColor = 'var(--border-color)';
+                    this.style.boxShadow = 'none';
+                }
+            });
+
+            // منع المسافات في اسم المستخدم
+            usernameInput.addEventListener('keydown', function(e) {
+                if (!this.disabled && e.key === ' ') {
+                    e.preventDefault();
+                    showNotification('اسم المستخدم لا يمكن أن يحتوي على مسافات', 'error');
+                }
+            });
+
+            // التحقق أثناء الكتابة
+            usernameInput.addEventListener('input', function() {
+                if (!this.disabled) {
+                    const username = this.value.trim();
+                    if (username.length > 0) {
+                        const error = validateUsername(username);
+                        if (error) {
+                            this.style.borderColor = '#f44336';
+                        } else {
+                            this.style.borderColor = 'var(--primary-color)';
+                        }
+                    } else {
+                        this.style.borderColor = 'var(--border-color)';
+                    }
+                }
+            });
+        });
+
+        // السماح بالدخول باستخدام زر Enter
+        usernameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // إضافة تأثيرات تفاعلية للأزرار
+        document.querySelectorAll('.login-btn').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            
+            button.addEventListener('mouseup', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

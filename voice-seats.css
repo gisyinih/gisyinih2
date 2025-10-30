@@ -1,0 +1,460 @@
+/* voice-seats.css - تنسيقات مضغوطة ومنظمة للمقاعد الصوتية */
+
+/* الهيكل الرئيسي */
+.voice-chat-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px;
+    border: 1px solid #e1e5e9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.voice-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.voice-chat-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-chat-title i { color: #667eea; }
+
+.voice-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+}
+
+.voice-stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f7f9fc;
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: #4a5568;
+}
+
+.voice-stat i { color: #667eea; font-size: 10px; }
+
+/* زر التحكم الرئيسي */
+.join-voice-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px auto;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+}
+
+.join-voice-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+}
+
+.join-voice-btn.joined {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.25);
+}
+
+.join-voice-btn:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* حاوية المقاعد */
+.voice-seats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* تصميم المقعد الفردي */
+.voice-seat {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.voice-seat:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* حالات المقعد */
+.voice-seat.occupied { 
+    border-color: #667eea; 
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff); 
+}
+
+.voice-seat.muted { 
+    border-color: #fc8181; 
+    background: linear-gradient(135deg, #fef5f5, #fed7d7); 
+}
+
+.voice-seat.talking { 
+    border-color: #48bb78; 
+    background: linear-gradient(135deg, #f0fff4, #e6ffed);
+    animation: voicePulse 1.5s infinite;
+}
+
+@keyframes voicePulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.3);
+        transform: scale(1);
+    }
+    50% { transform: scale(1.01); }
+    70% { box-shadow: 0 0 0 6px rgba(72, 187, 120, 0); }
+}
+
+/* صورة المستخدم */
+.voice-seat-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    border: 2px solid #667eea;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.voice-seat.talking .voice-seat-avatar { 
+    border-color: #48bb78; 
+    animation: avatarPulse 2s infinite;
+}
+
+@keyframes avatarPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.voice-seat.muted .voice-seat-avatar { 
+    border-color: #fc8181; 
+    filter: grayscale(0.6);
+}
+
+/* معلومات المستخدم */
+.voice-seat-username {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.voice-seat.talking .voice-seat-username { color: #2f855a; }
+.voice-seat.muted .voice-seat-username { color: #c53030; }
+
+/* المقعد الفارغ */
+.voice-seat-empty {
+    color: #718096;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.voice-seat-empty i {
+    font-size: 24px;
+    margin-bottom: 6px;
+    color: #a0aec0;
+    opacity: 0.7;
+}
+
+.voice-seat-empty span {
+    font-size: 11px;
+    color: #718096;
+}
+
+/* مؤشر الصوت */
+.voice-level-indicator {
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.voice-level-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #48bb78, #ecc94b, #f56565);
+    width: 0%;
+    transition: width 0.1s ease;
+    border-radius: 2px;
+}
+
+/* أدوات التحكم */
+.voice-seat-controls {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.voice-control-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #f7fafc;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.voice-control-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.voice-control-btn.mute {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+.voice-control-btn.mute:hover {
+    background: #feb2b2;
+    color: #fff;
+}
+
+.voice-control-btn.kick {
+    background: #feebc8;
+    color: #dd6b20;
+}
+
+.voice-control-btn.kick:hover {
+    background: #fbd38d;
+    color: #fff;
+}
+
+.voice-control-btn:disabled {
+    background: #edf2f7;
+    color: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* مؤشر الحالة */
+.voice-seat-status {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #cbd5e0;
+    transition: all 0.3s ease;
+}
+
+.voice-seat.talking .voice-seat-status {
+    background: #48bb78;
+    animation: statusPulse 1s infinite;
+}
+
+.voice-seat.muted .voice-seat-status { background: #fc8181; }
+
+@keyframes statusPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* رتب خاصة */
+.voice-seat.vip {
+    border: 2px dashed #d69e2e;
+    background: linear-gradient(135deg, #fefcbf, #faf089);
+}
+
+.voice-seat.vip .voice-seat-avatar { border-color: #d69e2e; }
+
+.voice-seat.admin {
+    border: 2px solid #38b2ac;
+    background: linear-gradient(135deg, #b2f5ea, #81e6d9);
+}
+
+.voice-seat.admin .voice-seat-avatar { border-color: #38b2ac; }
+
+.voice-seat.owner {
+    border: 2px solid #ed64a6;
+    background: linear-gradient(135deg, #fed7e2, #fbb6ce);
+}
+
+.voice-seat.owner .voice-seat-avatar { border-color: #ed64a6; }
+
+/* إشعارات */
+.voice-notification {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.3s ease;
+    border-left: 3px solid #667eea;
+    font-size: 13px;
+}
+
+@keyframes slideDown {
+    from { top: -80px; opacity: 0; }
+    to { top: 15px; opacity: 1; }
+}
+
+.voice-notification.success { border-left-color: #48bb78; color: #2f855a; }
+.voice-notification.error { border-left-color: #fc8181; color: #c53030; }
+.voice-notification.warning { border-left-color: #ed8936; color: #dd6b20; }
+.voice-notification.info { border-left-color: #4299e1; color: #2b6cb0; }
+
+.voice-notification i { font-size: 14px; }
+
+/* التكيف مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .voice-chat-section {
+        padding: 12px;
+        margin: 10px;
+    }
+    
+    .voice-seats-container {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        padding: 12px;
+    }
+    
+    .voice-seat {
+        padding: 12px;
+        min-height: 120px;
+    }
+    
+    .voice-chat-header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    
+    .voice-stats {
+        justify-content: center;
+    }
+    
+    .voice-seat-avatar {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .voice-seat-username {
+        font-size: 12px;
+    }
+    
+    .voice-control-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+    
+    .join-voice-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .voice-chat-section {
+        margin: 8px;
+        padding: 10px;
+    }
+    
+    .voice-seats-container {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px;
+    }
+    
+    .voice-seat {
+        padding: 10px;
+        min-height: 110px;
+    }
+    
+    .voice-seat-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .voice-seat-username {
+        font-size: 11px;
+    }
+    
+    .voice-seat-empty i {
+        font-size: 20px;
+    }
+}
+
+/* أدوات مساعدة */
+.voice-tooltip {
+    position: relative;
+}
+
+.voice-tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3748;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1000;
+}
+
+.voice-tooltip:hover::before {
+    opacity: 1;
+}

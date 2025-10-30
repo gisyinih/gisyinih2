@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق غرف الدردشة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .features {
+            text-align: right;
+            margin: 30px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin: 15px 0;
+            padding: 10px;
+        }
+
+        .feature i {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switcher">
+        <button class="lang-btn" onclick="switchLanguage('en')">English</button>
+        <button class="lang-btn" onclick="switchLanguage('ar')">العربية</button>
+    </div>
+
+    <div class="container">
+        <div class="logo">💬</div>
+        <h1 id="title">مرحباً بك في دردشة</h1>
+        <p class="subtitle" id="subtitle">انضم إلى محادثات رائعة وتواصل مع الأصدقاء في غرف دردشة متنوعة</p>
+        
+        <div class="features">
+            <div class="feature">
+                <span>غرف دردشة متنوعة</span>
+                <i>1</i>
+            </div>
+            <div class="feature">
+                <span>تواصل في الوقت الحقيقي</span>
+                <i>2</i>
+            </div>
+            <div class="feature">
+                <span>واجهة سهلة الاستخدام</span>
+                <i>3</i>
+            </div>
+        </div>
+
+        <button class="start-btn" id="startButton" onclick="goToLogin()">
+            ابدأ الآن
+        </button>
+    </div>
+
+    <script>
+        function goToLogin() {
+            // الانتقال إلى صفحة تسجيل الدخول
+            window.location.href = 'login.html';
+        }
+
+        function switchLanguage(lang) {
+            if (lang === 'en') {
+                document.getElementById('title').textContent = 'Welcome to ChatApp';
+                document.getElementById('subtitle').textContent = 'Join amazing conversations and connect with friends in various chat rooms';
+                document.getElementById('startButton').textContent = 'Get Started';
+            } else {
+                document.getElementById('title').textContent = 'مرحباً بك في دردشة';
+                document.getElementById('subtitle').textContent = 'انضم إلى محادثات رائعة وتواصل مع الأصدقاء في غرف دردشة متنوعة';
+                document.getElementById('startButton').textContent = 'ابدا الآن';
+            }
+        }
+    </script>
+</body>
+</html>
